@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+data/*
+!data/README.md
+artifacts/*
+!artifacts/.gitkeep

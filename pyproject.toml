@@ -1,0 +1,8 @@
+[project]
+name = "realtime-fraud-detection"
+version = "0.2.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::pandas.errors.PerformanceWarning"]

@@ -1,0 +1,222 @@
+{
+  "data": {
+    "transactions": 590540,
+    "fraud_rate": 0.03499000914417313,
+    "days": 183,
+    "train": [
+      0,
+      120
+    ],
+    "valid": [
+      120,
+      137
+    ],
+    "test": [
+      137,
+      183
+    ],
+    "test_transactions": 129692,
+    "test_frauds": 4418
+  },
+  "feature_store": {
+    "clients": 217850,
+    "replay_seconds": 20.0,
+    "per_transaction_us": 33.8
+  },
+  "ablation": {
+    "raw Vesta features": {
+      "features": 431,
+      "trees": 282,
+      "train_seconds": 89,
+      "test_roc_auc": 0.9075402778675463,
+      "test_pr_auc": 0.5412927756362558,
+      "recall_at_1pct_alerts": 0.25780896333182435
+    },
+    "+ live behavioural features": {
+      "features": 451,
+      "trees": 379,
+      "train_seconds": 113,
+      "test_roc_auc": 0.9112221682322236,
+      "test_pr_auc": 0.539162529926463,
+      "recall_at_1pct_alerts": 0.2550928021729289
+    },
+    "+ delayed fraud feedback": {
+      "features": 452,
+      "trees": 193,
+      "train_seconds": 73,
+      "test_roc_auc": 0.9566519026870735,
+      "test_pr_auc": 0.6990781802499294,
+      "recall_at_1pct_alerts": 0.2761430511543685
+    }
+  },
+  "threshold": 0.02128676278818057,
+  "test_model": {
+    "transactions": 129692,
+    "frauds": 4418,
+    "alerts": 18097,
+    "alerts_per_1000": 139.54,
+    "precision": 0.21379234127203403,
+    "recall": 0.8757356269805342,
+    "roc_auc": 0.9566519026870735,
+    "pr_auc": 0.6990781802499294,
+    "recall_at_1pct_alerts": 0.2761430511543685,
+    "recall_at_3pct_alerts": 0.6213218650973291,
+    "fraud_usd_total": 674385.696,
+    "fraud_usd_caught": 583147.785,
+    "net_saving_usd": 492662.78500000003
+  },
+  "test_rules": {
+    "transactions": 129692,
+    "frauds": 4418,
+    "alerts": 10653,
+    "alerts_per_1000": 82.14,
+    "precision": 0.1638974936637567,
+    "recall": 0.39520144861928475,
+    "roc_auc": 0.6620506500723704,
+    "pr_auc": 0.08537518552753143,
+    "recall_at_1pct_alerts": 0.06111362607514713,
+    "recall_at_3pct_alerts": 0.17179719330013582,
+    "fraud_usd_total": 674385.696,
+    "fraud_usd_caught": 230827.445,
+    "net_saving_usd": 177562.445
+  },
+  "top_features_by_gain": {
+    "uid_confirmed_fraud_before": 0.1012,
+    "C1": 0.0349,
+    "C14": 0.0321,
+    "V201": 0.0317,
+    "V257": 0.0295,
+    "C13": 0.0263,
+    "D2": 0.0253,
+    "C8": 0.024,
+    "V258": 0.0234,
+    "V243": 0.0217,
+    "card2": 0.019,
+    "TransactionAmt": 0.019,
+    "card1": 0.0171,
+    "V317": 0.0165,
+    "card1_n_uids_7d": 0.0159
+  },
+  "weekly": [
+    {
+      "week_start_day": 137,
+      "transactions": 18613,
+      "frauds": 650,
+      "auc_frozen_model": 0.9626509191971531,
+      "score_psi": 0.0010347923276215975,
+      "psi_TransactionAmt": 0.010254581364930179,
+      "psi_card1": 0.0020435347505200862,
+      "psi_C1": 0.010213298508626031,
+      "psi_C13": 0.03225100842841404,
+      "psi_D1": 0.10082112879487862,
+      "psi_uid_count_24h": 0.030100135353742636,
+      "psi_amt_to_uid_mean": 0.03962567497389967,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9633128781812187
+    },
+    {
+      "week_start_day": 144,
+      "transactions": 18652,
+      "frauds": 555,
+      "auc_frozen_model": 0.9500051524143915,
+      "score_psi": 0.0006409849389673692,
+      "psi_TransactionAmt": 0.009145248449347575,
+      "psi_card1": 0.0034842815735266347,
+      "psi_C1": 0.006974477734945301,
+      "psi_C13": 0.02981156135424118,
+      "psi_D1": 0.0239014135549923,
+      "psi_uid_count_24h": 0.021807652290022114,
+      "psi_amt_to_uid_mean": 0.04125288760184924,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9527408604382689
+    },
+    {
+      "week_start_day": 151,
+      "transactions": 22071,
+      "frauds": 681,
+      "auc_frozen_model": 0.9658653123345958,
+      "score_psi": 0.004978927522908276,
+      "psi_TransactionAmt": 0.0127694391029589,
+      "psi_card1": 0.01534004161453111,
+      "psi_C1": 0.016278202325167065,
+      "psi_C13": 0.043840168280187594,
+      "psi_D1": 0.04476854295445977,
+      "psi_uid_count_24h": 0.009874268782871674,
+      "psi_amt_to_uid_mean": 0.07245060103999129,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9678269931397807
+    },
+    {
+      "week_start_day": 158,
+      "transactions": 20726,
+      "frauds": 650,
+      "auc_frozen_model": 0.9387146535472896,
+      "score_psi": 0.012002419733801296,
+      "psi_TransactionAmt": 0.0039535583759115495,
+      "psi_card1": 0.00585939622736196,
+      "psi_C1": 0.0077780348994035044,
+      "psi_C13": 0.011043293998353541,
+      "psi_D1": 0.012449815420211813,
+      "psi_uid_count_24h": 0.0005875328520464423,
+      "psi_amt_to_uid_mean": 0.03568090942432389,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9479845050347142
+    },
+    {
+      "week_start_day": 165,
+      "transactions": 20332,
+      "frauds": 717,
+      "auc_frozen_model": 0.9540200462814337,
+      "score_psi": 0.012329051738385884,
+      "psi_TransactionAmt": 0.007240687367945654,
+      "psi_card1": 0.014155213270819937,
+      "psi_C1": 0.020530935418610417,
+      "psi_C13": 0.030432581979391624,
+      "psi_D1": 0.025989296630391092,
+      "psi_uid_count_24h": 0.0020097643905692616,
+      "psi_amt_to_uid_mean": 0.0629682354659539,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9553046778093359
+    },
+    {
+      "week_start_day": 172,
+      "transactions": 19010,
+      "frauds": 760,
+      "auc_frozen_model": 0.9613273251622206,
+      "score_psi": 0.004466015365191456,
+      "psi_TransactionAmt": 0.00728999808162345,
+      "psi_card1": 0.006881201586072387,
+      "psi_C1": 0.011599039202713832,
+      "psi_C13": 0.026859307646330148,
+      "psi_D1": 0.022553774754155202,
+      "psi_uid_count_24h": 0.002041375962926101,
+      "psi_amt_to_uid_mean": 0.053734762801264324,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9672370583994233
+    },
+    {
+      "week_start_day": 179,
+      "transactions": 10288,
+      "frauds": 405,
+      "auc_frozen_model": 0.9634384021445979,
+      "score_psi": 0.00544022708111587,
+      "psi_TransactionAmt": 0.009199273164442967,
+      "psi_card1": 0.006044105069403245,
+      "psi_C1": 0.014849185355081337,
+      "psi_C13": 0.03715355150682574,
+      "psi_D1": 0.03609707330329231,
+      "psi_uid_count_24h": 0.01847993576624305,
+      "psi_amt_to_uid_mean": 0.04621386503653685,
+      "psi_uid_new_device": 0.0,
+      "auc_retrained_weekly": 0.9690444871665149
+    }
+  ],
+  "stream": {
+    "events": 17752,
+    "throughput_tx_per_s": 5069,
+    "latency_ms_per_tx": 0.197,
+    "identical_live_features_vs_training_replay": 1.0,
+    "auc_on_streamed_week": 0.9613317919329971
+  },
+  "total_minutes": 12.4
+}
